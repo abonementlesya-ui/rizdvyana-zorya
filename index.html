@@ -8,6 +8,13 @@
 <meta property="og:title" content="Коли над Україною засяє Різдвяна зоря">
 <meta property="og:description" content="Різдвяна подорож світла, добра та родинного тепла. Запали зорю над Україною разом із «Літературними родзинками».">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://abonementlesya-ui.github.io/rizdvyana-zorya/">
+<meta property="og:image" content="https://abonementlesya-ui.github.io/rizdvyana-zorya/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://abonementlesya-ui.github.io/rizdvyana-zorya/">
 <meta name="theme-color" content="#0a1330">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,6 +143,14 @@ body[data-scene="2"] #snow,body[data-scene="3"] #snow{opacity:1}
   background:linear-gradient(180deg,#fff3cf,#f0cf85);box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
+
+#launch{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 14px;text-align:center;background-size:cover;background-position:center}
+#launch::before{content:"";position:absolute;inset:0;background:rgba(5,9,26,.62)}
+#launch>*{position:relative}
+#launch b{font-weight:600;font-size:clamp(15px,5.2vw,22px);line-height:1.15;color:var(--gold)}
+#launch .btn{margin-top:2px;padding:.7em 1.4em;font-size:12px;text-decoration:none}
+body.launcher #launch{display:flex}
+body.launcher .scene,body.launcher #bar,body.launcher #brand{display:none!important}
 /* фінал */
 #s3 .greet p{font-size:1.06em;line-height:1.42;margin:.42em 0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 #s3 .greet .big{font-size:1.55em;font-weight:600;font-style:italic;margin:.55em 0 .2em;
@@ -267,6 +282,8 @@ body[data-scene="2"] #snow,body[data-scene="3"] #snow{opacity:1}
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="flash" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
+<div id="launch"><b>Коли над Україною засяє Різдвяна зоря</b><a class="btn" id="launchBtn" target="_blank" rel="noopener">✦ Відкрити гру</a></div>
+
 
 <script>
 (function(){
@@ -714,6 +731,15 @@ function frame(ms){
 var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){snowAll.resize();snowWin.resize();if(scene===2)layoutMap()},150)});
 mapEl.addEventListener('transitionend',function(e){if(e.propertyName==='width')layoutMap()});
 
+
+/* ---------- маленьке вбудоване вікно (наприклад, Google Sites на телефоні): показуємо кнопку «Відкрити гру» ---------- */
+(function(){
+  var emb=false;try{emb=window.self!==window.top}catch(e){emb=true}
+  if(!emb)return;
+  $('launchBtn').href=location.href;$('launch').style.backgroundImage='url(data:image/webp;base64,UklGRkwCAABXRUJQVlA4IEACAAAQEwCdASpAAEYAPp0+mkkloyKhLnjq6LATiWIAsR7VQ+SSrp3GguyqOA+qX6HjelV1vQZgXXcuJU79MtyXEkGU2eFT9ZAGjt/tEn5Y29ZzGcE7FkJX9aHPEZX9OjnEMyvrW6nw0edXJhfF/yqOKYi5Hghtso4e/SwWI/ARw5iUjSjHcAhTGOrV2YAbi28qGNL3Rx9WTmZx1Lly6LOUCzTpgAD+vCfvK9Fsad8XBF6dfnQohGqMTvcYzma9h7HP9ntf7hBvJh3L1sLtKfGcJzOW/xnz2sUmAUb7OdLWcaFEcn6hvltvs3XiT9tUA2G2NoQnV8EcBSayK8b/LDyaJvnqVMlAphQmtrFrAPZWXh+ALXWkP9gqV4ChfTiyPfo9YxR7r4gjtZt5P7kes86sfow5M5l8wN2zySunxYHhs/Yj1uNszrjJ3N4kZny7W3oVTtDOwtIaK555A8PX9V04Su2hTwHysDW2wNcJ7fhwyRyrArGhAQWB4v0+t1tH8cx5OZFOAny8oGkkjljtBsV1s5dAD8pvvK+pvIdwzAmvg73Ph4rfiJPNhMrRpOV/MShXJbVIBQcYP4W9HWnPRj9iOuFBPzQPKeO8yGY4IJIvT1P2cKIDb4HQApRTQcrpe9ttSS0d1ocvSCvrU3aeMbs4jLEi5b3V21Bkej56KvV2GI/hskUESdgENSq3oDbC1HFt6lxhx5SybO3BbOTVyObco3MEQZ4TgHb8DaHt+M52xE2dyLRRigu1LgBwkJelA4UAAAA=)';
+  function chk(){if(scene===1&&storyStage===0)document.body.classList.toggle('launcher',window.innerHeight<430||window.innerWidth<430)}
+  chk();window.addEventListener('resize',chk);
+})();
 makeSprites();buildMap();snowAll.resize();snowWin.resize();
 requestAnimationFrame(frame);
 })();
